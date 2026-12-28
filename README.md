@@ -12,6 +12,8 @@
   - **Better 1 Cup** — for 15–18g of coffee
   - **Ultimate V60** — a fixed 30g recipe for sharing
 - Switch recipes at any time with the **All recipes** button.
+- Better 1 Cup includes a dose calculator; both recipes provide a step-by-step timeline and brewing tips. The brew timer highlights the current step, with audio cues for bloom, pour starts and ends, pauses, and the end of the brew.
+- The separate Start button is a placeholder for a future guided brewing screen.
 - Each recipe keeps its elapsed timer, current step, and running/paused state while you move between the recipe selection screen and the selected recipe.
 - Timer state and the Better 1 Cup dose are kept in memory while the page remains open; refreshing or closing the page resets them.
 

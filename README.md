@@ -11,6 +11,7 @@ This is a small, mobile-friendly tool that makes it easier to follow James Hoffm
 - A recipe selection screen for the one-cup and two-serving recipes
 - A **dose calculator** for Better 1 Cup (15–18g) and a fixed 30g Ultimate V60 recipe
 - A **brew timer** that highlights the current step as you go
+- A scrollable, step-by-step recipe timeline; the separate Start button is a placeholder for a future guided brewing screen
 - **Audio cues** — different sounds for bloom, pour starts and ends, pauses, and the end of the brew
 - An **adaptation table** for Better 1 Cup and brewing tips for both recipes
 

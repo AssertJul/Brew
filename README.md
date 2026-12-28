@@ -2,7 +2,7 @@
 
 **Brew it yourself** is a mobile-friendly brew guide. It currently includes James Hoffmann's **Better 1 Cup** and **Ultimate V60** recipes, with a structure designed to support locally stored custom instructions for additional brew methods in the future.
 
-**[Open the live app](https://assertjul.github.io/v60-better-1cup/)**
+**[Open the live app](https://assertjul.github.io/Brew/)**
 
 ## Features
 
@@ -123,8 +123,8 @@ Audio plays only in browsers that support Web Audio and after a user interaction
 The app is a standalone `index.html` file with no build step or external package dependencies.
 
 ```bash
-git clone https://github.com/AssertJul/v60-better-1cup.git
-cd v60-better-1cup
+git clone https://github.com/AssertJul/Brew.git
+cd Brew
 python3 -m http.server 8000
 ```
 

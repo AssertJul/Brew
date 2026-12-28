@@ -1,32 +1,141 @@
-# Better 1 Cup V60 – Interactive Brew Guide
+# Brew it yourself
 
-An interactive web page based on **James Hoffmann's Better 1 Cup and Ultimate V60 techniques**, built for anyone just getting started with pour-over coffee.
+**Brew it yourself** is a mobile-friendly brew guide. It currently includes James Hoffmann's **Better 1 Cup** and **Ultimate V60** recipes, with a structure designed to support locally stored custom instructions for additional brew methods in the future.
 
-→ **[Open the page](https://assertjul.github.io/v60-better-1cup/)**
+**[Open the live app](https://assertjul.github.io/v60-better-1cup/)**
 
-## What this is
+## Features
 
-This is a small, mobile-friendly tool that makes it easier to follow James Hoffmann's V60 recipes in real time. It includes:
+### Recipe selection
 
-- A recipe selection screen for the one-cup and two-serving recipes
-- A **dose calculator** for Better 1 Cup (15–18g) and a fixed 30g Ultimate V60 recipe
-- A **brew timer** that highlights the current step as you go
-- **Audio cues** — different sounds for bloom, pour starts and ends, pauses, and the end of the brew
-- An **adaptation table** for Better 1 Cup and brewing tips for both recipes
+- Choose between two V60 recipes:
+  - **Better 1 Cup** — for 15–18g of coffee
+  - **Ultimate V60** — a fixed 30g recipe for sharing
+- Switch recipes at any time with the **All recipes** button.
+- Each recipe keeps its elapsed timer, current step, and running/paused state while you move between the recipe selection screen and the selected recipe.
+- Timer state and the Better 1 Cup dose are kept in memory while the page remains open; refreshing or closing the page resets them.
 
-The timer ends at the approximate drawdown target (3:00 for Better 1 Cup, 3:30 for Ultimate V60), but the coffee may take longer to drain. The scaled Better 1 Cup doses are adaptations; water targets are rounded to the nearest gram.
-Returning to recipe selection pauses a running timer; select that recipe again to resume it. Each recipe retains its timer state, and Better 1 Cup retains its selected dose.
+### Better 1 Cup calculator
 
-## Who it's for
+- Adjust the coffee dose from **15g to 18g** in 0.5g steps.
+- Use the **1:16.67 ratio** to calculate the total water.
+- Display the scaled bloom, each of the four pour targets, and the cumulative total in grams.
+- Rounded targets are used throughout the interface.
+- Compare all supported doses in the adaptation table, with the currently selected dose highlighted.
 
-Beginners who want a structured starting point for V60 brewing. The goal is to help you get comfortable with the process the timing, the pours, the ratios until you're ready to experiment and develop your own recipe.
+### Brew timer and timeline
 
-## Credit
+- Start, pause, resume, and reset the brew timer.
+- The timer updates once per second and includes a visual progress bar.
+- The brew timeline highlights the active step as it changes.
+- The Better 1 Cup guide uses a 3:00 drawdown target.
+- The Ultimate V60 guide uses a 3:30 drawdown target.
+- The timer can continue to the target; drawdown may take longer, so the target is a guide rather than a cutoff.
 
-The recipes and techniques are credited to **James Hoffmann**. This page is an interactive presentation of the [AeroPrecipe Better 1 Cup recipe](https://aeroprecipe.com/recipes/james-hoffmann-better-1-cup-v60-technique) and the [Honest Coffee Guide Ultimate V60 recipe](https://honestcoffeeguide.com/brew-recipes/james-hoffmann-v60/).
+### Better 1 Cup timeline
 
-I am not claiming any credit for the recipe, nor monetizing this in any way. If you haven't seen James Hoffmann's original **[video](https://www.youtube.com/watch?v=1oB1oDrDkHM)**, go watch it, it's worth every second.
+The 15g starting recipe uses 250g of water. Other doses are scaled proportionally at 1:16.67:
+
+| Stage | Timing |
+| --- | --- |
+| Bloom | 0:00–0:10 |
+| Swirl | 0:10–0:15 |
+| Bloom wait | 0:15–0:45 |
+| Pour 1 to 40% | 0:45–1:00 |
+| Pause | 1:00–1:10 |
+| Pour 2 to 60% | 1:10–1:20 |
+| Pause | 1:20–1:30 |
+| Pour 3 to 80% | 1:30–1:40 |
+| Pause | 1:40–1:50 |
+| Pour 4 to 100% | 1:50–2:00 |
+| Final swirl | 2:00–2:05 |
+| Drawdown | 2:05–3:00 |
+
+The adaptation section also lists the bloom and pour increments for every 0.5g dose from 15g to 18g.
+
+### Ultimate V60 timeline
+
+The fixed recipe uses 30g of coffee and 500g of water:
+
+- Bloom: 60g
+- First pour: from 60g to 300g
+- Second pour: from 300g to 500g
+
+| Stage | Timing |
+| --- | --- |
+| Spiral bloom | 0:00–0:10 |
+| Swirl until even and lump-free | 0:10–0:20 |
+| Bloom wait | 0:20–0:45 |
+| Pour 1 to 300g | 0:45–1:15 |
+| Pour 2 to 500g | 1:15–1:45 |
+| Stir gently in each direction | 1:45–1:50 |
+| Wait for the water level to fall | 1:50–2:05 |
+| Swirl two or three times | 2:05–2:10 |
+| Drawdown | 2:10–3:30 |
+
+### Audio cues
+
+The app uses the Web Audio API to generate cues locally:
+
+- A two-tone cue for Start and Bloom
+- A button-click cue for Start, Pause, and Resume
+- A high ping for pause, wait, and final swirl steps
+- A flowing tone at the start of pours
+- Two descending tones when a pour ends
+- Three descending tones when the drawdown target is reached
+
+Audio plays only in browsers that support Web Audio and after a user interaction allows it.
+
+## Brewing notes
+
+### Better 1 Cup
+
+- Start with a light–medium roast, a medium-fine grind, and water at 100°C / 212°F.
+- Use a paper filter.
+- Rinse and heat the filter and brewer, discard the rinse water, flatten the coffee bed, and create a small well in the middle.
+- Pour in steady circles.
+- Gently swirl after the bloom and after the final pour.
+- Taste the result and adjust the grind; drawdown and taste may vary from brew to brew.
+
+### Ultimate V60
+
+- Start with a medium roast, a medium-fine grind, and filtered water at 100°C / 212°F.
+- Use a V60, paper filter, gooseneck kettle, scale, and spoon.
+- Rinse and heat the filter and brewer, discard the rinse water, add 30g of coffee, flatten the bed, and make a small well before taring the scale.
+- Spiral out from the well during the bloom, then swirl until the mixture is even and lump-free.
+- Pour in the center and outward, then in circles until the brewer is full.
+- Stir gently in both directions without creating a whirlpool.
+- Wait for the water level to fall enough to swirl, then swirl two or three times.
+
+## Using the app
+
+1. Open the page.
+2. Select **Better 1 Cup** or **Ultimate V60**.
+3. For Better 1 Cup, choose a dose with the slider.
+4. Use **Start** to begin; use **Pause** to stop temporarily and **Reset** to return to 0:00.
+5. Follow the highlighted timeline and water targets.
+6. Use **All recipes** to leave the active view. A running timer is paused automatically while switching; reselect the recipe and choose **Resume** to continue.
+
+## Running locally
+
+The app is a standalone `index.html` file with no build step or external package dependencies.
+
+```bash
+git clone https://github.com/AssertJul/v60-better-1cup.git
+cd v60-better-1cup
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+## Credits
+
+The recipes and techniques are credited to **James Hoffmann**. This page is an interactive presentation of:
+
+- [AeroPrecipe: James Hoffmann's Better 1 Cup V60 Technique](https://aeroprecipe.com/recipes/james-hoffmann-better-1-cup-v60-technique)
+- [Honest Coffee Guide: James Hoffmann V60 Recipe](https://honestcoffeeguide.com/brew-recipes/james-hoffmann-v60/)
+- [James Hoffmann's original V60 video](https://www.youtube.com/watch?v=1oB1oDrDkHM)
 
 ## Disclaimer
 
-This is a personal, non-commercial project with no affiliation to James Hoffmann.
+This is a personal, non-commercial project with no affiliation to James Hoffmann. It does not claim ownership of the recipes or techniques, and it does not monetize this material.

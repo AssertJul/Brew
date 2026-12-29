@@ -11,10 +11,10 @@
 - Choose between two V60 recipes:
   - **Better 1 Cup** — for 15–18g of coffee
   - **Ultimate V60** — a fixed 30g recipe for sharing
-- Switch recipes at any time with the **All recipes** button.
+- Switch recipes from the recipe overview with the **All recipes** button.
 - Better 1 Cup includes a dose calculator; both recipes provide a step-by-step timeline and brewing tips. The brew timer highlights the current step, with audio cues for bloom, pour starts and ends, pauses, and the end of the brew.
-- The separate Start button is a placeholder for a future guided brewing screen.
-- Each recipe keeps its elapsed timer, current step, and running/paused state while you move between the recipe selection screen and the selected recipe.
+- Start opens a guided brewing screen with the timer integrated into the timeline. The connecting line fills as time passes, and completed steps show green checkmarks.
+- Each recipe keeps its elapsed timer and current step when you leave the guided screen or switch recipes. Leaving the guided screen pauses the timer.
 - Timer state and the Better 1 Cup dose are kept in memory while the page remains open; refreshing or closing the page resets them.
 
 ### Better 1 Cup calculator
@@ -30,6 +30,7 @@
 - Start, pause, resume, and reset the brew timer.
 - The timer updates once per second and includes a visual progress bar.
 - The brew timeline highlights the active step as it changes.
+- The line fills between steps in proportion to elapsed time, and each completed step animates into a green checkmark. Reduced motion disables the animation and updates the line once per second.
 - The Better 1 Cup guide uses a 3:00 drawdown target.
 - The Ultimate V60 guide uses a 3:30 drawdown target.
 - The timer can continue to the target; drawdown may take longer, so the target is a guide rather than a cutoff.
@@ -114,9 +115,9 @@ Audio plays only in browsers that support Web Audio and after a user interaction
 1. Open the page.
 2. Select **Better 1 Cup** or **Ultimate V60**.
 3. For Better 1 Cup, choose a dose with the slider.
-4. Use **Start** to begin; use **Pause** to stop temporarily and **Reset** to return to 0:00.
+4. Use **Start** to open the guided screen and begin; use **Pause** to stop temporarily and **Reset** to return to 0:00.
 5. Follow the highlighted timeline and water targets.
-6. Use **All recipes** to leave the active view. A running timer is paused automatically while switching; reselect the recipe and choose **Resume** to continue.
+6. Use **Recipe overview** to leave the guided screen and pause the timer. Choose **Resume brew** to continue, or **All recipes** to switch recipes.
 
 ## Running locally
 

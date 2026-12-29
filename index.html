@@ -471,6 +471,7 @@
     justify-content: space-between;
     gap: 1rem;
   }
+  .timer-card[hidden] { display: none; }
 
   .timer-left {
     display: flex;
@@ -619,11 +620,12 @@
     content: '';
     position: absolute;
     left: 1rem;
-    top: 2rem;
-    bottom: 0;
+    top: 1.125rem;
+    bottom: -1.125rem;
     width: 4px;
-    background: #ffdec0;
+    background: linear-gradient(to bottom, var(--accent) var(--segment-progress, 0%), #ffdec0 var(--segment-progress, 0%));
   }
+  .timeline-step.completed-step::before { --segment-progress: 100%; }
   .step-dot {
     display: grid;
     place-items: center;
@@ -643,20 +645,60 @@
   .step-water { color: var(--green); font-size: 0.78rem; font-weight: 500; margin-top: 0.3rem; }
   .timeline-step.active-step .step-dot { background: #a5400a; box-shadow: 0 0 0 4px #ffe2bf; }
   .timeline-step.active-step .step-title { color: var(--accent); }
-  .future-start {
+  .step-check { display: none; width: 1rem; height: 1rem; }
+  .timeline-step.completed-step .step-dot { background: var(--green); }
+  .timeline-step.completed-step .step-number { display: none; }
+  .timeline-step.completed-step .step-check { display: block; }
+  .timeline-step.just-completed .step-dot { animation: step-complete 0.4s ease both; }
+  .timeline-step.just-completed .step-check { animation: check-appear 0.4s ease both; }
+  @keyframes step-complete {
+    0% { background: #a5400a; transform: scale(1); }
+    45% { background: var(--green); transform: scale(1.12); }
+    100% { background: var(--green); transform: scale(1); }
+  }
+  @keyframes check-appear {
+    0%, 30% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .step-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .guided-start {
     width: 100%;
     border: 0;
     border-radius: 999px;
     padding: 1rem;
-    background: #d9c9b8;
-    color: #53473d;
+    margin-bottom: 1.5rem;
+    background: var(--accent);
+    color: #fff;
     font: 500 1rem 'DM Sans', sans-serif;
-    cursor: not-allowed;
+    cursor: pointer;
   }
-  .future-start-note { margin: 0.5rem 0 1.5rem; text-align: center; color: var(--muted); font-size: 0.78rem; }
+  .guided-start:hover { background: var(--accent2); }
+  .guided-heading { margin-bottom: 1.5rem; }
+  .guided-heading h1 { font-family: 'DM Sans', sans-serif; font-weight: 500; }
+  .guided-timeline .timer-card {
+    margin: 1rem 0;
+    padding: 1rem;
+    background: var(--highlight);
+    animation: none;
+  }
   .timer-btn { border-radius: 999px; }
   .timer-btn:hover { color: #fff; }
   .timer-btn-reset:hover { color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .timer-bar-fill { transition: none; }
+    .timeline-step.just-completed .step-dot, .timeline-step.just-completed .step-check { animation: none; }
+  }
 
   @media (max-width: 480px) {
     body { padding: 1rem 1rem 3rem; }
@@ -759,29 +801,26 @@
     </div>
   </div>
 
-  <div class="timeline-card">
+  <div class="timeline-card" id="timelineCard">
     <h2 class="timeline-heading" id="timelineHeading">Your brew, step by step</h2>
+    <div class="timer-card" id="timerCard" hidden>
+      <div class="timer-left">
+        <div class="timer-label">Brew timer</div>
+        <div class="timer-display" id="timerDisplay">0:00</div>
+        <div class="timer-bar-track"><div class="timer-bar-fill" id="timerBarFill"></div></div>
+      </div>
+      <div class="timer-controls">
+        <button class="timer-btn" id="startStopBtn" type="button">Start timer</button>
+        <button class="timer-btn timer-btn-reset" id="resetBtn" type="button">Reset</button>
+      </div>
+    </div>
     <p class="timeline-hint">Scroll to explore the full recipe.</p>
     <div class="timeline-scroll" role="region" aria-labelledby="timelineHeading" tabindex="0">
       <ol class="brew-timeline" id="brewBody"></ol>
     </div>
   </div>
 
-  <button class="future-start" type="button" disabled aria-describedby="futureStartNote">Start</button>
-  <p class="future-start-note" id="futureStartNote">A new guided brewing screen is coming soon. Use the brew timer below for now.</p>
-
-  <!-- TIMER -->
-  <div class="timer-card">
-    <div class="timer-left">
-      <div class="timer-label">Brew timer</div>
-      <div class="timer-display" id="timerDisplay">0:00</div>
-      <div class="timer-bar-track"><div class="timer-bar-fill" id="timerBarFill"></div></div>
-    </div>
-    <div class="timer-controls">
-      <button class="timer-btn" id="startStopBtn">Start timer</button>
-      <button class="timer-btn timer-btn-reset" id="resetBtn">Reset</button>
-    </div>
-  </div>
+  <button class="guided-start" id="guidedStartBtn" type="button">Start</button>
 
   <!-- ADAPTATION TABLE -->
   <div class="adapt-wrap" id="adaptWrap">
@@ -868,6 +907,15 @@
   </div>
 
   </section>
+  <section id="guidedBrew" aria-labelledby="guidedHeading" hidden>
+    <button class="back-btn" id="backToRecipeBtn" type="button">&larr; Recipe overview</button>
+    <header class="guided-heading">
+      <div class="eyebrow">Guided brew</div>
+      <h1 id="guidedHeading" tabindex="-1"></h1>
+      <p class="subtitle">Follow the highlighted step and brew at your own pace.</p>
+    </header>
+    <div id="guidedTimeline"></div>
+  </section>
   </main>
 </div>
 
@@ -928,8 +976,12 @@
 
     document.getElementById('brewBody').innerHTML = rows.map((r, i) => `
       <li class="timeline-step">
-        <span class="step-dot" aria-hidden="true">${i + 1}</span>
+        <span class="step-dot" aria-hidden="true">
+          <span class="step-number">${i + 1}</span>
+          <svg class="step-check" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.2 3.2L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
         <div class="step-content">
+          <span class="step-status"></span>
           <div class="step-title">${r.label}</div>
           <div class="step-time">${r.time}</div>
           <div class="step-action">${r.action}</div>
@@ -974,12 +1026,24 @@
 
   // TIMER
   let timerInterval = null;
+  let timerFrame = null;
+  let timerStartedAt = 0;
   let timerElapsed = 0;
   let timerRunning = false;
   let lastStepIdx = -1;
+  let lastDisplayedSecond = -1;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const recipeSelection = document.getElementById('recipeSelection');
   const oneCupRecipe = document.getElementById('oneCupRecipe');
+  const guidedBrew = document.getElementById('guidedBrew');
+  const timelineCard = document.getElementById('timelineCard');
+  const guidedStartBtn = document.getElementById('guidedStartBtn');
+  const timerCard = document.getElementById('timerCard');
+
+  function updateGuidedStart() {
+    guidedStartBtn.textContent = timerElapsed >= recipe.totalSecs ? 'View completed brew' : lastStepIdx >= 0 ? 'Resume brew' : 'Start';
+  }
 
   function selectRecipe(selected) {
     recipe = selected;
@@ -1002,9 +1066,11 @@
     start.disabled = timerElapsed >= recipe.totalSecs;
     start.textContent = start.disabled ? 'Done' : lastStepIdx >= 0 ? 'Resume' : 'Start timer';
     update(recipe.dose);
+    updateGuidedStart();
     document.querySelector('.timeline-scroll').scrollTop = 0;
     recipeSelection.hidden = true;
     oneCupRecipe.hidden = false;
+    updateTimelineProgress();
     document.getElementById('recipeHeading').focus();
     window.scrollTo(0, 0);
   }
@@ -1012,13 +1078,38 @@
   document.getElementById('oneCupBtn').addEventListener('click', () => selectRecipe(recipes.oneCup));
   document.getElementById('sharingBtn').addEventListener('click', () => selectRecipe(recipes.sharing));
 
+  guidedStartBtn.addEventListener('click', () => {
+    document.getElementById('guidedHeading').textContent = `${recipe.title} V60`;
+    oneCupRecipe.hidden = true;
+    guidedBrew.hidden = false;
+    document.getElementById('guidedTimeline').appendChild(timelineCard);
+    timelineCard.classList.add('guided-timeline');
+    timerCard.hidden = false;
+    if (timerElapsed < recipe.totalSecs) toggleTimer();
+    else {
+      updateTimelineProgress();
+      scrollToActiveStep();
+    }
+    document.getElementById('guidedHeading').focus();
+    window.scrollTo(0, 0);
+  });
+
+  document.getElementById('backToRecipeBtn').addEventListener('click', () => {
+    if (timerRunning) pauseTimer();
+    timerCard.hidden = true;
+    timelineCard.classList.remove('guided-timeline');
+    oneCupRecipe.insertBefore(timelineCard, guidedStartBtn);
+    guidedBrew.hidden = true;
+    oneCupRecipe.hidden = false;
+    updateGuidedStart();
+    updateTimelineProgress();
+    guidedStartBtn.focus();
+  });
+
   document.getElementById('backToRecipesBtn').addEventListener('click', () => {
     const status = document.getElementById('selectionStatus');
     if (timerRunning) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      timerRunning = false;
-      document.getElementById('startStopBtn').textContent = 'Resume';
+      pauseTimer();
       status.textContent = `Your brew timer is paused. Select ${recipe.title} to resume it.`;
     } else {
       status.textContent = '';
@@ -1032,6 +1123,7 @@
   });
 
   function fmtTime(sec) {
+    sec = Math.floor(sec);
     const m = Math.floor(sec / 60);
     const s = sec % 60;
     return `${m}:${String(s).padStart(2, '0')}`;
@@ -1171,7 +1263,6 @@
   }
 
   function highlightStep() {
-    const rows = document.querySelectorAll('#brewBody .timeline-step');
     let activeIdx = -1;
     recipe.times.forEach((t, i) => { if (timerElapsed >= t) activeIdx = i; });
     if (activeIdx !== lastStepIdx) {
@@ -1182,21 +1273,55 @@
         playSoundForStep(activeIdx);
       }
       lastStepIdx = activeIdx;
-      if (timerRunning && rows[activeIdx]) {
-        const scroll = document.querySelector('.timeline-scroll');
-        const stepBounds = rows[activeIdx].getBoundingClientRect();
-        const scrollBounds = scroll.getBoundingClientRect();
-        if (stepBounds.top < scrollBounds.top || stepBounds.bottom > scrollBounds.bottom) {
-          scroll.scrollTop += stepBounds.top - scrollBounds.top;
-        }
-      }
+      if (timerRunning) scrollToActiveStep();
     }
-    rows.forEach((row, i) => row.classList.toggle('active-step', i === activeIdx));
+    updateTimelineProgress();
+  }
+
+  function scrollToActiveStep() {
+    const activeRow = document.querySelectorAll('#brewBody .timeline-step')[lastStepIdx];
+    if (!activeRow) return;
+    const scroll = document.querySelector('.timeline-scroll');
+    const stepBounds = activeRow.getBoundingClientRect();
+    const scrollBounds = scroll.getBoundingClientRect();
+    if (stepBounds.top < scrollBounds.top || stepBounds.bottom > scrollBounds.bottom) {
+      scroll.scrollTop += stepBounds.top - scrollBounds.top;
+    }
+  }
+
+  function updateTimelineProgress() {
+    const rows = document.querySelectorAll('#brewBody .timeline-step');
+    rows.forEach((row, i) => {
+      if (timerRunning && row.classList.contains('active-step') && i < lastStepIdx) {
+        row.classList.add('just-completed');
+      } else if (i >= lastStepIdx) {
+        row.classList.remove('just-completed');
+      }
+      row.classList.toggle('active-step', i === lastStepIdx);
+      row.classList.toggle('completed-step', i < lastStepIdx);
+      row.style.removeProperty('--segment-progress');
+      row.querySelector('.step-status').textContent = i < lastStepIdx ? 'Completed: ' : '';
+      if (i === lastStepIdx) row.setAttribute('aria-current', 'step');
+      else row.removeAttribute('aria-current');
+    });
+    updateTimelineFill();
+  }
+
+  function updateTimelineFill() {
+    const rows = document.querySelectorAll('#brewBody .timeline-step');
+    const activeRow = rows[lastStepIdx];
+    if (!activeRow || !rows[lastStepIdx + 1]) return;
+    const start = recipe.times[lastStepIdx];
+    const end = recipe.times[lastStepIdx + 1];
+    const progress = Math.max(0, Math.min((timerElapsed - start) / (end - start), 1));
+    activeRow.style.setProperty('--segment-progress', `${progress * 100}%`);
   }
 
   function stopTimer() {
     clearInterval(timerInterval);
+    cancelAnimationFrame(timerFrame);
     timerInterval = null;
+    timerFrame = null;
     timerRunning = false;
     document.getElementById('startStopBtn').textContent = 'Done';
     document.getElementById('startStopBtn').disabled = true;
@@ -1204,32 +1329,60 @@
   }
 
   function timerTick() {
-    timerElapsed++;
-    document.getElementById('timerDisplay').textContent = fmtTime(timerElapsed);
-    document.getElementById('timerBarFill').style.width = Math.min(timerElapsed / recipe.totalSecs * 100, 100) + '%';
-    highlightStep();
+    if (!timerRunning) return;
+    timerElapsed = Math.min((performance.now() - timerStartedAt) / 1000, recipe.totalSecs);
+    const currentSecond = Math.floor(timerElapsed);
+    const secondChanged = currentSecond !== lastDisplayedSecond;
+    if (secondChanged) {
+      lastDisplayedSecond = currentSecond;
+      document.getElementById('timerDisplay').textContent = fmtTime(timerElapsed);
+      document.getElementById('timerBarFill').style.width = `${timerElapsed / recipe.totalSecs * 100}%`;
+      highlightStep();
+    }
+    if (!reducedMotion.matches || secondChanged) updateTimelineFill();
     if (timerElapsed >= recipe.totalSecs) stopTimer();
   }
 
-  document.getElementById('startStopBtn').addEventListener('click', () => {
+  function animateTimer() {
+    timerTick();
+    if (timerRunning) timerFrame = requestAnimationFrame(animateTimer);
+  }
+
+  function pauseTimer() {
+    timerTick();
+    if (!timerRunning) return;
+    clearInterval(timerInterval);
+    cancelAnimationFrame(timerFrame);
+    timerInterval = null;
+    timerFrame = null;
+    timerRunning = false;
+    document.getElementById('startStopBtn').textContent = 'Resume';
+  }
+
+  function toggleTimer() {
     resumeAudio();
     playButtonClick();
     if (timerRunning) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      timerRunning = false;
-      document.getElementById('startStopBtn').textContent = 'Resume';
+      pauseTimer();
     } else {
+      timerStartedAt = performance.now() - timerElapsed * 1000;
+      timerRunning = true;
+      lastDisplayedSecond = Math.floor(timerElapsed);
       highlightStep();
       timerInterval = setInterval(timerTick, 1000);
-      timerRunning = true;
+      timerFrame = requestAnimationFrame(animateTimer);
       document.getElementById('startStopBtn').textContent = 'Pause';
+      scrollToActiveStep();
     }
-  });
+  }
+
+  document.getElementById('startStopBtn').addEventListener('click', toggleTimer);
 
   document.getElementById('resetBtn').addEventListener('click', () => {
     clearInterval(timerInterval);
+    cancelAnimationFrame(timerFrame);
     timerInterval = null;
+    timerFrame = null;
     timerRunning = false;
     timerElapsed = 0;
     lastStepIdx = -1;
@@ -1237,7 +1390,8 @@
     document.getElementById('timerBarFill').style.width = '0%';
     document.getElementById('startStopBtn').textContent = 'Start timer';
     document.getElementById('startStopBtn').disabled = false;
-    document.querySelectorAll('#brewBody .timeline-step').forEach(r => r.classList.remove('active-step'));
+    updateTimelineProgress();
+    document.querySelector('.timeline-scroll').scrollTop = 0;
   });
 
   const slider = document.getElementById('doseSlider');
